@@ -176,6 +176,12 @@ To test the full system locally across both components:
    .\.venv\Scripts\python.exe -m app
    ```
 5. Trigger an end-to-end investigation:
+
+   > [!NOTE]  
+   > The below-given wallet address is a predefined fixture in the mock blockchain dataset.  
+   > Using the default mock provider, it produces a sample transaction for testing the investigation pipeline.  
+   > The result is simulated and does not represent a real investigation.
+
    ```bash
    curl -X POST http://localhost:8080/api/v1/investigations \
      -H "Content-Type: application/json" \
