@@ -9,11 +9,12 @@ export
 GOPATH ?= $(shell go env GOPATH)
 export PATH := $(GOPATH)/bin:$(PATH)
 
-.PHONY: help run test db-ping db-shell db-status migrate-install migrate-status migrate-up migrate-down migrate-create
+.PHONY: help run analysis-run test db-ping db-shell db-status migrate-install migrate-status migrate-up migrate-down migrate-create
 
 help:
 	@echo "Available commands:"
 	@echo "  make run             - Run the API application"
+	@echo "  make analysis-run    - Run the blockchain analysis service"
 	@echo "  make test            - Run all unit and integration tests"
 	@echo "  make db-ping         - Test PostgreSQL connectivity via psql"
 	@echo "  make db-shell        - Open an interactive psql session"
@@ -26,6 +27,9 @@ help:
 
 run:
 	go run ./cmd/api
+
+analysis-run:
+	$(MAKE) -C blockchain-analysis run
 
 test:
 	go test -v ./...

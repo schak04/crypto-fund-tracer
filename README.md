@@ -119,6 +119,39 @@ For failure modes and error response envelopes, consult [`docs/lld/blockchain-an
 
 ## Local Development and Integration
 
+> This section exists because this is a team project.
+
+### Prerequisites
+
+- Go 1.26.5 or later
+- Python 3.11 or later
+- PostgreSQL
+- GNU Make for the `make` commands below. On Windows, use the commands in the Windows notes where Make is unavailable.
+
+Go downloads the application and data-access dependencies from `go.mod` automatically when you build or run the backend. To download them ahead of time:
+
+```bash
+go mod download
+```
+
+Create a virtual environment and install the blockchain analysis dependencies from the repository root.
+
+Linux and macOS:
+
+```bash
+python3 -m venv blockchain-analysis/.venv
+blockchain-analysis/.venv/bin/python -m pip install -r blockchain-analysis/requirements-dev.txt
+```
+
+Windows PowerShell:
+
+```powershell
+py -3 -m venv blockchain-analysis/.venv
+blockchain-analysis\.venv\Scripts\python.exe -m pip install -r blockchain-analysis\requirements-dev.txt
+```
+
+### Run the system
+
 To test the full system locally across both components:
 
 1. Configure environment variables in `.env` (derived from `.env.example`):
@@ -132,7 +165,16 @@ To test the full system locally across both components:
    ```bash
    make run
    ```
-4. Start the blockchain analysis service on the port specified by `CFT_ANALYSIS_URL`.
+4. Start the blockchain analysis service. On macOS or Linux, activate the virtual environment first so `python3` uses its installed dependencies:
+   ```bash
+   source blockchain-analysis/.venv/bin/activate
+   make analysis-run
+   ```
+   On Windows PowerShell, run the service directly:
+   ```powershell
+   cd blockchain-analysis
+   .\.venv\Scripts\python.exe -m app
+   ```
 5. Trigger an end-to-end investigation:
    ```bash
    curl -X POST http://localhost:8080/api/v1/investigations \
@@ -155,6 +197,7 @@ To test the full system locally across both components:
 | Target                            | Description                                        |
 | --------------------------------- | -------------------------------------------------- |
 | `make run`                        | Starts the Go REST API server                      |
+| `make analysis-run`               | Starts the blockchain analysis service             |
 | `make test`                       | Executes all unit and integration tests            |
 | `make db-ping`                    | Checks PostgreSQL connectivity using `psql`        |
 | `make db-shell`                   | Launches an interactive `psql` session             |
