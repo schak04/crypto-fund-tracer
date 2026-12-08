@@ -24,6 +24,29 @@ The application is split across two primary layers:
 
 ![architecture](docs/diagrams/architecture.png)
 
+## Documentation Index
+
+- **Problem Context**: [`docs/problem.md`](docs/problem.md)
+- **MVP Scope and Boundaries**: [`docs/mvp.md`](docs/mvp.md)
+- **High-Level Architecture**: [`docs/hld/architecture.md`](docs/hld/architecture.md)
+- **Blockchain Analysis Integration Contract**: [`docs/lld/blockchain-analysis-integration-contract.md`](docs/lld/blockchain-analysis-integration-contract.md)
+- **REST API Specification**: [`docs/lld/api.md`](docs/lld/api.md)
+- **Database Schema and Entities**: [`docs/lld/database.md`](docs/lld/database.md)
+- **Configuration Design**: [`docs/lld/config.md`](docs/lld/config.md)
+- **Database Connection and Tooling**: [`docs/lld/database-connection-and-tooling.md`](docs/lld/database-connection-and-tooling.md)
+
+## Investigation Flow
+
+The sequence diagram shows how an investigation moves between the client, Go backend, analysis service, and database. See the [high-level design document](docs/hld/architecture.md) for details.
+
+![investigation sequence](docs/diagrams/investigation-sequence.png)
+
+## API and Database Design
+
+The REST API lets clients create investigations and retrieve their results. The backend stores investigation data in PostgreSQL, with shared address and transaction records linked to each investigation. See the [API design](docs/lld/api.md) and [database design](docs/lld/database.md) documents for details.
+
+![database entity relationships](docs/diagrams/er.png)
+
 ## Team Responsibilities
 
 ### Application and Data-Access Layer (Go Backend) - [Saptaparno Chakraborty](https://github.com/schak04)
@@ -212,17 +235,6 @@ To test the full system locally across both components:
 | `make migrate-up`                 | Applies all pending migrations                     |
 | `make migrate-down`               | Rolls back the most recent migration               |
 | `make migrate-create NAME=<name>` | Generates a new SQL migration file                 |
-
-## Documentation Index
-
-- **Problem Context**: [`docs/problem.md`](docs/problem.md)
-- **MVP Scope and Boundaries**: [`docs/mvp.md`](docs/mvp.md)
-- **High-Level Architecture**: [`docs/hld/architecture.md`](docs/hld/architecture.md)
-- **Blockchain Analysis Integration Contract**: [`docs/lld/blockchain-analysis-integration-contract.md`](docs/lld/blockchain-analysis-integration-contract.md)
-- **REST API Specification**: [`docs/lld/api.md`](docs/lld/api.md)
-- **Database Schema and Entities**: [`docs/lld/database.md`](docs/lld/database.md)
-- **Configuration Design**: [`docs/lld/config.md`](docs/lld/config.md)
-- **Database Connection and Tooling**: [`docs/lld/database-connection-and-tooling.md`](docs/lld/database-connection-and-tooling.md)
 
 ## References
 
